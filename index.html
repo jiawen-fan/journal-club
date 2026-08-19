@@ -1,824 +1,229 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Journal Club</title>
-  <meta name="description" content="Journal Club schedule, presentation archive, topics, presenters, and slides." />
-
-  <style>
-    :root {
-      --bg: #f5f3ee;
-      --surface: rgba(255,255,255,0.76);
-      --surface-solid: #ffffff;
-      --ink: #18201c;
-      --muted: #66706a;
-      --line: rgba(24,32,28,0.12);
-      --accent: #285f4a;
-      --accent-2: #d7e6dc;
-      --warm: #efb35d;
-      --shadow: 0 18px 55px rgba(26, 39, 31, 0.08);
-      --radius: 24px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 85% 5%, rgba(239,179,93,.18), transparent 25rem),
-        radial-gradient(circle at 0% 30%, rgba(40,95,74,.08), transparent 34rem),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-
-    .shell {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    .topbar {
-      padding: 20px 0 0;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      pointer-events: none;
-    }
-
-    .nav {
-      pointer-events: auto;
-      backdrop-filter: blur(16px);
-      background: rgba(245,243,238,.75);
-      border: 1px solid rgba(24,32,28,.08);
-      border-radius: 999px;
-      padding: 9px 10px 9px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 8px 30px rgba(24,32,28,.05);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: -.02em;
-    }
-
-    .mark {
-      width: 31px;
-      height: 31px;
-      border-radius: 10px;
-      background: var(--accent);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 900;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
-    }
-
-    .navlinks {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .navlinks a {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 650;
-      padding: 9px 13px;
-      border-radius: 999px;
-    }
-
-    .navlinks a:hover {
-      color: var(--ink);
-      background: rgba(255,255,255,.65);
-    }
-
-    .navlinks .button {
-      background: var(--ink);
-      color: white;
-      padding: 10px 15px;
-    }
-
-    .hero {
-      padding: 86px 0 54px;
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 42px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 11px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.55);
-      border-radius: 999px;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .02em;
-      text-transform: uppercase;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--warm);
-      border-radius: 50%;
-      box-shadow: 0 0 0 4px rgba(239,179,93,.18);
-    }
-
-    h1 {
-      font-size: clamp(48px, 7vw, 86px);
-      line-height: .96;
-      letter-spacing: -.065em;
-      margin: 20px 0 24px;
-      max-width: 820px;
-    }
-
-    .hero-copy {
-      font-size: clamp(17px, 2vw, 20px);
-      color: var(--muted);
-      max-width: 700px;
-      margin: 0 0 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-weight: 750;
-      font-size: 14px;
-      background: rgba(255,255,255,.62);
-      transition: .18s ease;
-      cursor: pointer;
-    }
-
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(24,32,28,.08); }
-    .btn.primary { background: var(--accent); color: white; border-color: transparent; }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,.85);
-      border-radius: 30px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      backdrop-filter: blur(16px);
-    }
-
-    .next-head {
-      padding: 24px 26px;
-      background: var(--accent);
-      color: white;
-    }
-
-    .next-head .label {
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      font-size: 11px;
-      opacity: .72;
-      font-weight: 850;
-    }
-
-    .next-head h2 {
-      font-size: 26px;
-      margin: 9px 0 4px;
-      line-height: 1.12;
-      letter-spacing: -.035em;
-    }
-
-    .next-head p {
-      margin: 0;
-      opacity: .78;
-      font-size: 14px;
-    }
-
-    .quick-info {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .quick-item {
-      padding: 19px 22px;
-      border-top: 1px solid var(--line);
-    }
-
-    .quick-item:nth-child(odd) { border-right: 1px solid var(--line); }
-
-    .quick-item .k {
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      font-size: 10px;
-      font-weight: 850;
-      margin-bottom: 5px;
-    }
-
-    .quick-item .v {
-      font-size: 14px;
-      font-weight: 750;
-    }
-
-    .section {
-      padding: 58px 0;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 26px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(34px, 4vw, 52px);
-      letter-spacing: -.05em;
-      margin: 0;
-      line-height: 1;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0;
-      font-size: 15px;
-    }
-
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 16px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,.9);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 12px 34px rgba(24,32,28,.045);
-      backdrop-filter: blur(12px);
-    }
-
-    .panel h3 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      letter-spacing: -.025em;
-    }
-
-    .panel p { color: var(--muted); margin: 0; }
-
-    .guidelines {
-      display: grid;
-      gap: 13px;
-      margin-top: 5px;
-    }
-
-    .guide {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .number {
-      min-width: 27px;
-      height: 27px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 850;
-    }
-
-    .guide strong { display: block; font-size: 14px; margin: 2px 0 2px; }
-    .guide span { color: var(--muted); font-size: 13px; }
-
-    .archive-tools {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .search {
-      flex: 1 1 280px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: rgba(255,255,255,.75);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 0 14px;
-    }
-
-    .search input {
-      width: 100%;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      padding: 12px 0;
-      color: var(--ink);
-    }
-
-    .filter {
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.65);
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-weight: 750;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .filter.active {
-      color: white;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .talks {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .talk-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      overflow: hidden;
-      min-height: 320px;
-      display: flex;
-      flex-direction: column;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .talk-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .card-top {
-      min-height: 116px;
-      padding: 18px;
-      background:
-        linear-gradient(145deg, rgba(40,95,74,.96), rgba(24,32,28,.98));
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-top.alt {
-      background:
-        linear-gradient(145deg, rgba(158,91,50,.94), rgba(72,51,38,.98));
-    }
-
-    .tag {
-      align-self: flex-start;
-      display: inline-flex;
-      background: rgba(255,255,255,.14);
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: 999px;
-      padding: 5px 9px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      font-weight: 850;
-    }
-
-    .paper {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 15px;
-      opacity: .88;
-      line-height: 1.25;
-      margin-top: 18px;
-    }
-
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .meta {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .card-body h3 {
-      margin: 0 0 10px;
-      font-size: 21px;
-      line-height: 1.16;
-      letter-spacing: -.03em;
-    }
-
-    .presenter {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-
-    .card-actions {
-      margin-top: auto;
-      display: flex;
-      gap: 8px;
-    }
-
-    .card-actions a {
-      flex: 1;
-      text-align: center;
-      padding: 9px 11px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 800;
-      border: 1px solid var(--line);
-    }
-
-    .card-actions a:first-child {
-      background: var(--ink);
-      color: white;
-      border-color: var(--ink);
-    }
-
-    .empty {
-      display: none;
-      padding: 38px;
-      text-align: center;
-      color: var(--muted);
-      background: rgba(255,255,255,.55);
-      border: 1px dashed var(--line);
-      border-radius: 20px;
-      grid-column: 1 / -1;
-    }
-
-    footer {
-      margin-top: 42px;
-      border-top: 1px solid var(--line);
-      padding: 28px 0 46px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-row strong { color: var(--ink); }
-
-    @media (max-width: 860px) {
-      .hero, .intro-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 58px; }
-      .talks { grid-template-columns: repeat(2, 1fr); }
-      .navlinks a:not(.button) { display: none; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
-    }
-
-    @media (max-width: 620px) {
-      .shell { width: min(100% - 20px, 1180px); }
-      .talks { grid-template-columns: 1fr; }
-      h1 { font-size: 52px; }
-      .hero { padding-top: 44px; }
-      .quick-info { grid-template-columns: 1fr; }
-      .quick-item:nth-child(odd) { border-right: 0; }
-      .panel { padding: 22px; }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="topbar">
-    <div class="shell nav">
-      <a class="brand" href="#top">
-        <span class="mark">J</span>
-        <span>Journal Club</span>
-      </a>
-      <div class="navlinks">
-        <a href="#about">About</a>
-        <a href="#archive">Archive</a>
-        <a class="button" href="#archive">View slides →</a>
-      </div>
-    </div>
-  </div>
-
-  <main id="top">
-    <section class="shell hero">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> Physics & Astronomy</div>
-        <h1>Read deeply.<br>Discuss openly.</h1>
-        <p class="hero-copy">
-          A home for our journal club: upcoming meeting information, what we have discussed,
-          who presented it, and every slide deck in one searchable archive.
-        </p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#archive">Browse presentations ↓</a>
-          <a class="btn" href="#about">How journal club works</a>
-        </div>
-      </div>
-
-      <aside class="info-card" aria-label="Next meeting information">
-        <div class="next-head">
-          <div class="label">Next meeting</div>
-          <h2>Wednesday Journal Club</h2>
-          <p>Paper discussion + informal research conversation</p>
-        </div>
-        <div class="quick-info">
-          <div class="quick-item">
-            <div class="k">When</div>
-            <div class="v">Wednesdays · 3:00 PM</div>
-          </div>
-          <div class="quick-item">
-            <div class="k">Where</div>
-            <div class="v">Physics Conference Room</div>
-          </div>
-          <div class="quick-item">
-            <div class="k">Length</div>
-            <div class="v">~60 minutes</div>
-          </div>
-          <div class="quick-item">
-            <div class="k">Format</div>
-            <div class="v">25–35 min talk + discussion</div>
-          </div>
-          <div class="quick-item">
-            <div class="k">Audience</div>
-            <div class="v">Students, postdocs & faculty</div>
-          </div>
-          <div class="quick-item">
-            <div class="k">Slides</div>
-            <div class="v">Archived below</div>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <section class="shell section" id="about">
-      <div class="section-heading">
-        <h2>About the club</h2>
+from pathlib import Path
+import re
+
+path = Path("/mnt/data/journal_club_website.html")
+html = path.read_text(encoding="utf-8")
+
+# Remove About links from nav and point main button to archive
+html = html.replace('<a href="#about">About</a>\n        ', '')
+html = html.replace('<a class="btn" href="#about">How journal club works</a>', '')
+
+# Replace the hero content with a much simpler academic-style intro
+hero_pattern = re.compile(
+    r'<section class="shell hero">.*?</section>\s*'
+    r'<section class="shell section" id="about">.*?</section>\s*',
+    re.S
+)
+
+simple_top = r'''<section class="shell simple-header">
+      <div class="simple-title">
+        <h1>Journal Club</h1>
         <p>
-          We meet to unpack recent papers, learn techniques outside our immediate research areas,
-          and practice explaining science clearly to one another.
+          Presentation schedule, topics, presenters, papers, and slide archive.
         </p>
       </div>
 
-      <div class="intro-grid">
-        <div class="panel">
-          <h3>What happens at journal club?</h3>
-          <p>
-            Each session has one presenter who chooses a paper or scientific topic, gives the
-            necessary context, walks through the central results, and leads a group discussion.
-            Presentations do not need to reproduce every detail of a paper—the goal is to identify
-            the important ideas, assumptions, evidence, and open questions.
-          </p>
+      <div class="meeting-info">
+        <div>
+          <span>Meeting time</span>
+          <strong>Wednesdays · 3:00 PM</strong>
         </div>
-
-        <div class="panel">
-          <h3>Presentation guide</h3>
-          <div class="guidelines">
-            <div class="guide">
-              <div class="number">1</div>
-              <div><strong>Set the context</strong><span>Why should we care about this problem?</span></div>
-            </div>
-            <div class="guide">
-              <div class="number">2</div>
-              <div><strong>Explain the result</strong><span>Focus on key figures, methods, and physical intuition.</span></div>
-            </div>
-            <div class="guide">
-              <div class="number">3</div>
-              <div><strong>Start a discussion</strong><span>End with limitations, questions, or ideas for future work.</span></div>
-            </div>
-          </div>
+        <div>
+          <span>Location</span>
+          <strong>Physics Conference Room</strong>
+        </div>
+        <div>
+          <span>Presentation length</span>
+          <strong>25–35 minutes + discussion</strong>
+        </div>
+        <div>
+          <span>Slides</span>
+          <strong>Available in the archive below</strong>
         </div>
       </div>
     </section>
 
-    <section class="shell section" id="archive">
-      <div class="section-heading">
+    '''
+
+html, count = hero_pattern.subn(simple_top, html, count=1)
+
+# Replace archive heading copy with plainer text
+html = html.replace(
+    '''<div class="section-heading">
         <h2>Presentation archive</h2>
         <p>
           Search by presenter, topic, paper, or year. Replace the sample links below with your
           Google Slides, PowerPoint, PDF, or Drive links.
         </p>
-      </div>
+      </div>''',
+    '''<div class="section-heading plain-heading">
+        <h2>Presentations</h2>
+        <p>Search by presenter, topic, paper, or year.</p>
+      </div>'''
+)
 
-      <div class="archive-tools">
-        <label class="search" aria-label="Search presentations">
-          <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="Search presenter, topic, or paper..." />
-        </label>
-        <button class="filter active" data-year="all">All years</button>
-        <button class="filter" data-year="2026">2026</button>
-        <button class="filter" data-year="2025">2025</button>
-      </div>
+# Replace footer text with plain wording
+html = html.replace(
+    '<div><strong>Journal Club</strong> · Physics & Astronomy</div>\n      <div>Questions or slide updates? Contact the journal club organizer.</div>',
+    '<div><strong>Journal Club</strong></div>\n      <div>Presentation archive</div>'
+)
 
-      <div class="talks" id="talkGrid"></div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="shell footer-row">
-      <div><strong>Journal Club</strong> · Physics & Astronomy</div>
-      <div>Questions or slide updates? Contact the journal club organizer.</div>
-    </div>
-  </footer>
-
-  <script>
-    /*
-      ============================================================
-      EDIT YOUR PRESENTATIONS HERE
-      ------------------------------------------------------------
-      Add one object for each journal-club talk.
-
-      slides: can be a Google Slides, Drive, PDF, Dropbox, etc. link
-      paper:  can be the arXiv / DOI / journal page
-
-      Example:
-      {
-        date: "2026-09-02",
-        displayDate: "Sep 2, 2026 · 3:00 PM",
-        presenter: "Your Name",
-        topic: "Your topic",
-        paperTitle: "Paper title",
-        category: "Cosmology",
-        slides: "https://...",
-        paper: "https://..."
-      }
-      ============================================================
-    */
-
-    const talks = [
-      {
-        date: "2026-08-12",
-        displayDate: "Aug 12, 2026 · 3:00 PM",
-        presenter: "Alex Morgan",
-        topic: "Mapping the Epoch of Reionization",
-        paperTitle: "Line-intensity mapping as a probe of the high-redshift Universe",
-        category: "Cosmology",
-        slides: "#",
-        paper: "#"
-      },
-      {
-        date: "2026-07-29",
-        displayDate: "Jul 29, 2026 · 3:00 PM",
-        presenter: "Priya Shah",
-        topic: "What JWST Is Teaching Us About Early Galaxies",
-        paperTitle: "The abundance and properties of galaxies at z > 10",
-        category: "Galaxies",
-        slides: "#",
-        paper: "#"
-      },
-      {
-        date: "2026-07-15",
-        displayDate: "Jul 15, 2026 · 3:00 PM",
-        presenter: "Daniel Kim",
-        topic: "Gravitational-Wave Cosmology",
-        paperTitle: "Standard sirens and measurements of cosmic expansion",
-        category: "Gravity",
-        slides: "#",
-        paper: "#"
-      },
-      {
-        date: "2026-04-22",
-        displayDate: "Apr 22, 2026 · 3:00 PM",
-        presenter: "Maya Chen",
-        topic: "The Lyman-alpha Forest as a Cosmological Probe",
-        paperTitle: "Small-scale structure in the intergalactic medium",
-        category: "Cosmology",
-        slides: "#",
-        paper: "#"
-      },
-      {
-        date: "2025-11-19",
-        displayDate: "Nov 19, 2025 · 3:00 PM",
-        presenter: "Sam Rivera",
-        topic: "Dark Matter Beyond the Standard Picture",
-        paperTitle: "Constraints on self-interacting dark matter from galaxy clusters",
-        category: "Dark Matter",
-        slides: "#",
-        paper: "#"
-      },
-      {
-        date: "2025-10-08",
-        displayDate: "Oct 8, 2025 · 3:00 PM",
-        presenter: "Nina Patel",
-        topic: "Fast Radio Bursts and the Cosmic Baryon Census",
-        paperTitle: "A census of baryons using localized fast radio bursts",
-        category: "Transients",
-        slides: "#",
-        paper: "#"
-      }
-    ];
-
-    const grid = document.getElementById("talkGrid");
-    const searchInput = document.getElementById("searchInput");
-    const filters = [...document.querySelectorAll(".filter")];
-    let selectedYear = "all";
-
-    function renderTalks() {
-      const q = searchInput.value.trim().toLowerCase();
-
-      const filtered = talks
-        .slice()
-        .sort((a, b) => new Date(b.date) - new Date(a.date))
-        .filter(t => {
-          const yearMatch = selectedYear === "all" || t.date.startsWith(selectedYear);
-          const haystack = [t.presenter, t.topic, t.paperTitle, t.category, t.displayDate]
-            .join(" ")
-            .toLowerCase();
-          return yearMatch && haystack.includes(q);
-        });
-
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty" style="display:block">No presentations match that search.</div>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map((t, i) => `
-        <article class="talk-card">
-          <div class="card-top ${i % 3 === 1 ? 'alt' : ''}">
-            <span class="tag">${escapeHTML(t.category)}</span>
-            <div class="paper">${escapeHTML(t.paperTitle)}</div>
-          </div>
-
-          <div class="card-body">
-            <div class="meta">${escapeHTML(t.displayDate)}</div>
-            <h3>${escapeHTML(t.topic)}</h3>
-            <div class="presenter">Presented by <strong>${escapeHTML(t.presenter)}</strong></div>
-
-            <div class="card-actions">
-              <a href="${safeURL(t.slides)}" target="_blank" rel="noopener">View slides ↗</a>
-              <a href="${safeURL(t.paper)}" target="_blank" rel="noopener">Paper ↗</a>
-            </div>
-          </div>
-        </article>
-      `).join("");
+# Add/override simpler styles near the end of the style block
+extra_css = r'''
+    /* Simplified academic layout */
+    body {
+      background: #ffffff;
+      color: #1f1f1f;
     }
 
-    function escapeHTML(value) {
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+    .topbar {
+      position: static;
+      padding-top: 0;
     }
 
-    function safeURL(url) {
-      if (!url || url === "#") return "#";
-      try {
-        const parsed = new URL(url, window.location.href);
-        return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : "#";
-      } catch {
-        return "#";
+    .nav {
+      width: 100%;
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      border-top: 0;
+      box-shadow: none;
+      background: #ffffff;
+      backdrop-filter: none;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .mark {
+      border-radius: 4px;
+      box-shadow: none;
+    }
+
+    .simple-header {
+      padding: 52px 0 34px;
+    }
+
+    .simple-title {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+
+    .simple-title h1 {
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin: 0 0 10px;
+    }
+
+    .simple-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .meeting-info {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meeting-info > div {
+      padding: 20px 18px 20px 0;
+    }
+
+    .meeting-info > div:not(:last-child) {
+      border-right: 1px solid var(--line);
+      margin-right: 18px;
+    }
+
+    .meeting-info span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .meeting-info strong {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section {
+      padding-top: 34px;
+    }
+
+    .plain-heading {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    .plain-heading h2 {
+      font-size: 32px;
+      letter-spacing: -0.03em;
+    }
+
+    .panel,
+    .info-card {
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .talk-card {
+      border-radius: 10px;
+      box-shadow: none;
+    }
+
+    .talk-card:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: rgba(24,32,28,.24);
+    }
+
+    .card-top {
+      min-height: 92px;
+      padding: 16px;
+    }
+
+    .tag {
+      border-radius: 4px;
+    }
+
+    .search,
+    .filter {
+      border-radius: 6px;
+    }
+
+    .filter.active {
+      background: #1f1f1f;
+      border-color: #1f1f1f;
+    }
+
+    @media (max-width: 860px) {
+      .meeting-info {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .meeting-info > div {
+        border-right: 0 !important;
+        margin-right: 0 !important;
       }
     }
 
-    searchInput.addEventListener("input", renderTalks);
+    @media (max-width: 620px) {
+      .meeting-info {
+        grid-template-columns: 1fr;
+      }
 
-    filters.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filters.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedYear = btn.dataset.year;
-        renderTalks();
-      });
-    });
+      .simple-header {
+        padding-top: 34px;
+      }
+    }
+'''
+html = html.replace("</style>", extra_css + "\n  </style>")
 
-    renderTalks();
-  </script>
-</body>
-</html>
+path.write_text(html, encoding="utf-8")
+print(f"Updated {path} (removed hero/about/guide; simplified layout).")
