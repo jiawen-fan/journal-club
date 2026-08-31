@@ -269,7 +269,7 @@
         <small>Next Meeting</small>
 
         <!-- CHANGE NEXT MEETING TITLE HERE -->
-        <h1>Wednesday Journal Club</h1>
+        <h1>Journal Club</h1>
       </div>
 
       <div class="meeting-info">
@@ -278,14 +278,14 @@
           <span>When</span>
 
           <!-- CHANGE TIME HERE -->
-          <strong>Wednesday · 3:00 PM</strong>
+          <strong>Monday · 12:00 PM</strong>
         </div>
 
         <div class="meeting-item">
           <span>Where</span>
 
           <!-- CHANGE LOCATION HERE -->
-          <strong>Physics Conference Room</strong>
+          <strong>FOSC 38A</strong>
         </div>
 
         <div class="meeting-item">
@@ -361,93 +361,223 @@
     */
 
     const talks = [
+{
+  date: "2026-05-18",
+  displayDate: "May 18, 2026",
 
-      {
-        date: "2026-08-12",
+  presenter: "Jiawen Fan",
 
-        displayDate: "August 12, 2026 · 3:00 PM",
+  topic: "Line intensity modeling",
 
-        presenter: "Alex Morgan",
+  paperTitle:
+    "oLIMpus: An Effective Model for Line Intensity Mapping Auto- and Cross-Power Spectra in Cosmic Dawn and Reionization",
 
-        topic: "Mapping the Epoch of Reionization",
+  paper:
+    "https://arxiv.org/pdf/2507.15922",
+},
 
-        paperTitle:
-          "Line-intensity mapping as a probe of the high-redshift Universe",
+{
+  date: "2026-06-01",
+  displayDate: "June 1, 2026",
 
-        category: "Cosmology",
+  presenter: "Heidi Wu",
 
-        slides:
-          "https://docs.google.com/",
+  topic: "Field-level inference in cosmology",
 
-        paper:
-          "https://arxiv.org/"
-      },
-
-
-      {
-        date: "2026-07-29",
-
-        displayDate: "July 29, 2026 · 3:00 PM",
-
-        presenter: "Priya Shah",
-
-        topic: "What JWST Is Teaching Us About Early Galaxies",
-
-        paperTitle:
-          "The abundance and properties of galaxies at z > 10",
-
-        category: "Galaxies",
-
-        slides:
-          "https://docs.google.com/",
-
-        paper:
-          "https://arxiv.org/"
-      },
+  paperTitle:
+    "Field-level inference in cosmology",
 
 
-      {
-        date: "2026-07-15",
+  paper:
+    "https://arxiv.org/pdf/2509.13435v1",
+},
 
-        displayDate: "July 15, 2026 · 3:00 PM",
+{
+  date: "2026-06-08",
+  displayDate: "June 8, 2026",
 
-        presenter: "Daniel Kim",
+  presenter: "Joel Meyers",
 
-        topic: "Gravitational-Wave Cosmology",
+  topic: "CMB lensing",
 
-        paperTitle:
-          "Standard sirens and measurements of cosmic expansion",
+  paperTitle:
+    "First detection of the moving lens effect with ACT and DESI LS",
 
-        category: "Gravity",
+  category: "Cosmology",
 
-        slides:
-          "https://docs.google.com/",
+  paper:
+    "https://arxiv.org/abs/2605.18938",
+},
+  
+  {
+  date: "2026-06-15",
+  displayDate: "June 15, 2026",
 
-        paper:
-          "https://arxiv.org/"
-      },
+  presenter: "Parinaz Sheikhansari",
 
+  topic: "CO and CII power spectra models",
 
-      {
-        date: "2025-11-19",
+  paperTitle:
+    "Precision tests of CO and CII power spectra models against simulated intensity maps",
 
-        displayDate: "November 19, 2025 · 3:00 PM",
+  category: "Cosmology",
 
-        presenter: "Sam Rivera",
+  paper:
+    "https://arxiv.org/abs/2111.03717",
+},
 
-        topic: "Dark Matter Beyond the Standard Picture",
+{
+  date: "2026-06-22",
+  displayDate: "June 22, 2026",
 
-        paperTitle:
-          "Constraints on self-interacting dark matter from galaxy clusters",
+  presenter: "Joshua Perez",
 
-        category: "Dark Matter",
+  topic: "Disputable: the high cost of a low optical depth",
 
-        slides:
-          "https://docs.google.com/",
+  paperTitle:
+    "Disputable: the high cost of a low optical depth",
 
-        paper:
-          "https://arxiv.org/"
-      }
+  category: "Cosmology",
+
+  paper:
+    "Dispuτable: the high cost of a low optical depth",
+},
+
+{
+  date: "2026-06-29",
+  displayDate: "June 29, 2026",
+
+  presenter: "Ana Segovia",
+
+  topic: "Self-Calibration of Cluster Dark Energy Studies: Observable-Mass Distribution",
+
+  paperTitle:
+    "Self-Calibration of Cluster Dark Energy Studies: Observable-Mass Distribution",
+
+  category: "Cosmology",
+
+  paper:
+    "https://arxiv.org/abs/astro-ph/0503363",
+},
+
+{
+  date: "2026-07-06",
+  displayDate: "July 6, 2026",
+
+  presenter: "Darryl Berry",
+
+  topic: "Supernovae and Cosmology",
+
+  paperTitle:
+    "Cosmological Distance Measurement of Twelve Nearby Supernovae IIP with ROTSE-IIIb",
+
+  category: "Cosmology",
+
+  paper:
+    "https://iopscience.iop.org/article/10.3847/1538-4357/ad17bc",
+},
+
+{
+  date: "2026-07-13",
+  displayDate: "July 13, 2026",
+
+  presenter: "Patrick Breysse",
+
+  topic: "CO Data Processing",
+
+  paperTitle:
+    "COMAP Early Science: III. CO Data Processing",
+
+  category: "Cosmology",
+
+  paper:
+    "https://arxiv.org/pdf/2111.05929",
+},
+
+{
+  date: "2026-07-20",
+  displayDate: "July 20, 2026",
+
+  presenter: "Jiawen Fan",
+
+  topic: "Cross-Correlation Methods for Line Intensity Mapping",
+
+  paperTitle:
+    "Comparison of Cross-Correlation Methods for Line Intensity Mapping",
+
+  category: "Cosmology",
+
+  paper:
+    "https://arxiv.org/abs/2603.13218",
+},
+
+{
+  date: "2026-07-27",
+  displayDate: "July 27, 2026",
+
+  presenter: "Sam Valentine",
+
+  topic: "UniverseMachine: The correlation between galaxy growth and dark matter halo assembly from z = 0–10",
+
+  paperTitle:
+    "UniverseMachine: The correlation between galaxy growth and dark matter halo assembly from z = 0–10",
+
+  category: "Cosmology",
+
+  paper:
+    "https://academic.oup.com/mnras/article/488/3/3143/5484868",
+},
+
+{
+  date: "2026-08-03",
+  displayDate: "August 3, 2026",
+
+  presenter: "Kuni Panchal",
+
+  topic: "Dark Matter-Intra Cluster Medium coherence as a probe for cluster dynamical state",
+
+  paperTitle:
+    "Dark Matter-Intra Cluster Medium coherence as a probe for cluster dynamical state",
+
+  category: "Cosmology",
+
+  paper:
+    "https://arxiv.org/abs/2607.01389",
+},
+
+    {
+  date: "2026-08-10",
+  displayDate: "August 10, 2026",
+
+  presenter: "Radhakrishnan Srinivasan",
+
+  topic: "Strong Gravitational Lensing",
+
+  paperTitle:
+    "Constraining Cosmology with Double-source-plane Strong Gravitational Lenses from the AGEL Survey",
+
+  category: "Cosmology",
+
+  paper:
+    "https://arxiv.org/abs/2509.15012",
+},
+
+{
+  date: "2026-08-17",
+  displayDate: "August 17, 2026",
+
+  presenter: "Jianrong Tan",
+
+  topic: "TBD",
+
+  paperTitle:
+    "TBD",
+
+  category: "Cosmology",
+
+  paper:
+    "",
+},
 
     ];
 
